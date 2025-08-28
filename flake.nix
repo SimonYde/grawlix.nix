@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+
     grawlix = {
       url = "github:jo1gi/grawlix";
       flake = false;
@@ -14,12 +16,16 @@
       self,
       nixpkgs,
       grawlix,
+      flake-utils,
     }:
-    let
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
-    in
-    {
-      packages.x86_64-linux.default = self.packages.x86_64-linux.grawlix;
-      packages.x86_64-linux.grawlix = pkgs.callPackage ./. { inherit grawlix; };
-    };
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in
+      {
+        packages.default = self.packages.${system}.grawlix;
+        packages.grawlix = pkgs.callPackage ./package.nix { inherit grawlix; };
+      }
+    );
 }
