@@ -1,13 +1,16 @@
 {
-  description = "A very basic flake";
+  description = "A flake packaging [grawlix](https://codeberg.org/islet/grawlix)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
 
     grawlix = {
-      url = "github:jo1gi/grawlix";
-      flake = false;
+      url = "git+https://codeberg.org/islet/grawlix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
     };
   };
 
